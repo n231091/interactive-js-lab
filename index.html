@@ -33,198 +33,417 @@
             <p>Order your favourite food easily!</p>
         </section>
 
-        <section id="variables">
+        <!-- VARIABLES AND SCOPES -->
+
+<section id="variables">
     <h2>Variables and Scopes</h2>
 
-    <button onclick="showVariable()">Variables</button>
-    <button onclick="showScope()">Scopes</button>
+    <button onclick="showDetails('varBox')">var</button>
+    <button onclick="showDetails('letBox')">let</button>
+    <button onclick="showDetails('constBox')">const</button>
+    <button onclick="showDetails('globalBox')">Global Scope</button>
+    <button onclick="showDetails('functionBox')">Function Scope</button>
+    <button onclick="showDetails('blockBox')">Block Scope</button>
 
-    <div id="variableDetails">
-        <h3>Types of Variables</h3>
-
-        <h4>1. var</h4>
-        <p>Used to declare a variable. Its value can be changed and redeclared.</p>
-
-        <h4>2. let</h4>
-        <p>Used to declare a variable whose value can be changed.</p>
-
-        <h4>3. const</h4>
-        <p>Used to declare a variable whose value cannot be reassigned.</p>
+    <div id="varBox" class="detail-box">
+        <h3>var Variable</h3>
+        <b>Description:</b>
+        <p>var is used to declare a variable. Its value can be changed and it can be redeclared.</p>
+        <b>Use:</b>
+        <p>Used to store values like food prices and quantities.</p>
+        <b>Example:</b>
+        <pre>var price = 80;
+price = 100;
+console.log(price);</pre>
+        <button onclick="runDemo('varOutput', '100')">Run Output</button>
+        <p id="varOutput" class="output"></p>
     </div>
 
-    <div id="scopeDetails">
-        <h3>Types of Scopes</h3>
+    <div id="letBox" class="detail-box">
+        <h3>let Variable</h3>
+        <b>Description:</b>
+        <p>let is used to declare a variable whose value can be changed.</p>
+        <b>Use:</b>
+        <p>Used to store changing food quantities in the cart.</p>
+        <b>Example:</b>
+        <pre>let quantity = 1;
+quantity = 3;
+console.log(quantity);</pre>
+        <button onclick="runDemo('letOutput', '3')">Run Output</button>
+        <p id="letOutput" class="output"></p>
+    </div>
 
-        <h4>1. Global Scope</h4>
-        <p>Variables declared outside functions can be accessed from different parts of the program.</p>
+    <div id="constBox" class="detail-box">
+        <h3>const Variable</h3>
+        <b>Description:</b>
+        <p>const is used to declare a variable whose value cannot be reassigned.</p>
+        <b>Use:</b>
+        <p>Used to store fixed values like GST percentage.</p>
+        <b>Example:</b>
+        <pre>const gst = 5;
+console.log(gst + "%");</pre>
+        <button onclick="runDemo('constOutput', '5%')">Run Output</button>
+        <p id="constOutput" class="output"></p>
+    </div>
 
-        <h4>2. Function Scope</h4>
-        <p>Variables declared inside a function using var can be accessed only inside that function.</p>
+    <div id="globalBox" class="detail-box">
+        <h3>Global Scope</h3>
+        <b>Description:</b>
+        <p>A global variable can be accessed from different parts of the program.</p>
+        <b>Use:</b>
+        <p>Used when a value is needed in multiple functions.</p>
+        <b>Example:</b>
+        <pre>let canteen = "Campus Canteen";
 
-        <h4>3. Block Scope</h4>
-        <p>Variables declared with let and const inside a block can be accessed only within that block.</p>
+function showName() {
+    return canteen;
+}</pre>
+        <button onclick="runDemo('globalOutput', 'Campus Canteen')">Run Output</button>
+        <p id="globalOutput" class="output"></p>
+    </div>
+
+    <div id="functionBox" class="detail-box">
+        <h3>Function Scope</h3>
+        <b>Description:</b>
+        <p>A variable declared inside a function can be accessed within that function.</p>
+        <b>Use:</b>
+        <p>Used to keep temporary values inside a function.</p>
+        <b>Example:</b>
+        <pre>function getPrice() {
+    let price = 80;
+    return price;
+}</pre>
+        <button onclick="runDemo('functionOutput', '80')">Run Output</button>
+        <p id="functionOutput" class="output"></p>
+    </div>
+
+    <div id="blockBox" class="detail-box">
+        <h3>Block Scope</h3>
+        <b>Description:</b>
+        <p>Variables declared with let and const inside a block are accessible only inside that block.</p>
+        <b>Use:</b>
+        <p>Used to limit variables to a particular block of code.</p>
+        <b>Example:</b>
+        <pre>{
+    let quantity = 2;
+    console.log(quantity);
+}</pre>
+        <button onclick="runDemo('blockOutput', '2')">Run Output</button>
+        <p id="blockOutput" class="output"></p>
     </div>
 </section>
-       <section id="functions">
 
+
+<!-- FUNCTIONS -->
+
+<section id="functions">
     <h2>JavaScript Functions</h2>
 
-    <button onclick="showFunctionType('declaration')">
-        Function Declaration
-    </button>
+    <button onclick="showDetails('declarationBox')">Function Declaration</button>
+    <button onclick="showDetails('expressionBox')">Function Expression</button>
+    <button onclick="showDetails('arrowBox')">Arrow Function</button>
+    <button onclick="showDetails('anonymousBox')">Anonymous Function</button>
+    <button onclick="showDetails('iifeBox')">IIFE Function</button>
 
-    <button onclick="showFunctionType('expression')">
-        Function Expression
-    </button>
-
-    <button onclick="showFunctionType('arrow')">
-        Arrow Function
-    </button>
-
-    <button onclick="showFunctionType('anonymous')">
-        Anonymous Function
-    </button>
-
-    <button onclick="showFunctionType('iife')">
-        IIFE Function
-    </button>
-
-
-    <!-- Function Declaration -->
-    <div id="declaration" class="function-box">
-
+    <div id="declarationBox" class="detail-box">
         <h3>Function Declaration</h3>
-
-        <b>Definition:</b>
-        <p>A function declared using the function keyword.</p>
-
-        <b>Uses:</b>
-        <p>Used to create reusable blocks of code.</p>
-
+        <b>Description:</b>
+        <p>A function declared using the function keyword with a function name.</p>
+        <b>Use:</b>
+        <p>Used to calculate the price of food items.</p>
         <b>Example:</b>
-        <pre>
-function greet() {
-    return "Hello";
-}
-        </pre>
-
-        <button onclick="runDeclaration()">Run Output</button>
-        <p id="out1"></p>
-
+        <pre>function calculatePrice() {
+    return 80 * 2;
+}</pre>
+        <button onclick="runDemo('declarationOutput', '160')">Run Output</button>
+        <p id="declarationOutput" class="output"></p>
     </div>
 
-
-    <!-- Function Expression -->
-    <div id="expression" class="function-box">
-
+    <div id="expressionBox" class="detail-box">
         <h3>Function Expression</h3>
-
-        <b>Definition:</b>
-        <p>A function stored inside a variable.</p>
-
-        <b>Uses:</b>
-        <p>Used to assign functions to variables.</p>
-
+        <b>Description:</b>
+        <p>A function stored inside a variable is called a function expression.</p>
+        <b>Use:</b>
+        <p>Used to calculate the bill.</p>
         <b>Example:</b>
-        <pre>
-let add = function() {
-    return 10 + 20;
-};
-        </pre>
-
-        <button onclick="runExpression()">Run Output</button>
-        <p id="out2"></p>
-
+        <pre>let bill = function() {
+    return 100 + 20;
+};</pre>
+        <button onclick="runDemo('expressionOutput', '120')">Run Output</button>
+        <p id="expressionOutput" class="output"></p>
     </div>
 
-
-    <!-- Arrow Function -->
-    <div id="arrow" class="function-box">
-
+    <div id="arrowBox" class="detail-box">
         <h3>Arrow Function</h3>
-
-        <b>Definition:</b>
-        <p>A shorter way of writing a function using the arrow symbol.</p>
-
-        <b>Uses:</b>
-        <p>Used to write short and simple functions.</p>
-
+        <b>Description:</b>
+        <p>An arrow function is a shorter way to write a function using the arrow symbol.</p>
+        <b>Use:</b>
+        <p>Used for short calculations like discounts.</p>
         <b>Example:</b>
-        <pre>
-let multiply = () => {
-    return 5 * 4;
-};
-        </pre>
-
-        <button onclick="runArrow()">Run Output</button>
-        <p id="out3"></p>
-
+        <pre>let discount = () => 100 * 0.10;</pre>
+        <button onclick="runDemo('arrowOutput', '10')">Run Output</button>
+        <p id="arrowOutput" class="output"></p>
     </div>
 
-
-    <!-- Anonymous Function -->
-    <div id="anonymous" class="function-box">
-
+    <div id="anonymousBox" class="detail-box">
         <h3>Anonymous Function</h3>
-
-        <b>Definition:</b>
-        <p>A function without a name is called an anonymous function.</p>
-
-        <b>Uses:</b>
-        <p>Used as a callback function in events and timers.</p>
-
+        <b>Description:</b>
+        <p>An anonymous function is a function without a name.</p>
+        <b>Use:</b>
+        <p>Used as a callback when a button is clicked.</p>
         <b>Example:</b>
-        <pre>
-let greet = function() {
-    return "Welcome";
-};
-        </pre>
-
-        <button onclick="runAnonymous()">Run Output</button>
-        <p id="out4"></p>
-
+        <pre>let greet = function() {
+    return "Welcome to Canteen";
+};</pre>
+        <button onclick="runDemo('anonymousOutput', 'Welcome to Canteen')">Run Output</button>
+        <p id="anonymousOutput" class="output"></p>
     </div>
 
-
-    <!-- IIFE Function -->
-    <div id="iife" class="function-box">
-
+    <div id="iifeBox" class="detail-box">
         <h3>IIFE Function</h3>
-
-        <b>Definition:</b>
-        <p>A function that executes immediately after it is created.</p>
-
-        <b>Uses:</b>
-        <p>Used to execute code immediately without calling it separately.</p>
-
+        <b>Description:</b>
+        <p>An IIFE is a function that runs immediately after it is defined.</p>
+        <b>Use:</b>
+        <p>Used to execute a task immediately.</p>
         <b>Example:</b>
-        <pre>
-(function() {
-    console.log("Hello World");
-})();
-        </pre>
-
-        <button onclick="runIIFE()">Run Output</button>
-        <p id="out5"></p>
-
+        <pre>(function() {
+    console.log("Order Started");
+})();</pre>
+        <button onclick="runDemo('iifeOutput', 'Order Started')">Run Output</button>
+        <p id="iifeOutput" class="output"></p>
     </div>
-
 </section>
 
-        <section id="events">
-            <h2>Events</h2>
-            <p>Learn about JavaScript events.</p>
-        </section>
 
-        <section id="triggers">
-            <h2>Event Triggers</h2>
-            <p>Learn how events are triggered.</p>
-        </section>
+<!-- EVENTS -->
 
-        <section id="popups">
-            <h2>Popup Boxes</h2>
-            <p>Learn about alert, confirm and prompt boxes.</p>
-        </section>
+<section id="events">
+    <h2>JavaScript Events</h2>
+
+    <button onclick="showDetails('clickBox')">Click Event</button>
+    <button onclick="showDetails('doubleBox')">Double Click</button>
+    <button onclick="showDetails('overBox')">Mouse Over</button>
+    <button onclick="showDetails('outBox')">Mouse Out</button>
+    <button onclick="showDetails('keyBox')">Key Down</button>
+    <button onclick="showDetails('changeBox')">Change Event</button>
+
+    <div id="clickBox" class="detail-box">
+        <h3>Click Event</h3>
+        <b>Description:</b>
+        <p>Occurs when a user clicks an element.</p>
+        <b>Use:</b>
+        <p>Used for Add to Cart buttons.</p>
+        <b>Example:</b>
+        <pre>button.addEventListener("click", function() {
+    alert("Food Added");
+});</pre>
+        <button onclick="runDemo('clickOutput', 'Food Added to Cart!')">Run Output</button>
+        <p id="clickOutput" class="output"></p>
+    </div>
+
+    <div id="doubleBox" class="detail-box">
+        <h3>Double Click Event</h3>
+        <b>Description:</b>
+        <p>Occurs when an element is double-clicked.</p>
+        <b>Use:</b>
+        <p>Used to show extra food information.</p>
+        <b>Example:</b>
+        <pre>element.addEventListener("dblclick", function() {
+    console.log("Food Details");
+});</pre>
+        <button ondblclick="runDemo('doubleOutput', 'Food Details Opened!')">
+            Double Click Me
+        </button>
+        <p id="doubleOutput" class="output"></p>
+    </div>
+
+    <div id="overBox" class="detail-box">
+        <h3>Mouse Over Event</h3>
+        <b>Description:</b>
+        <p>Occurs when the mouse pointer moves over an element.</p>
+        <b>Use:</b>
+        <p>Used to highlight food cards.</p>
+        <b>Example:</b>
+        <pre>element.addEventListener("mouseover", function() {
+    console.log("Food Highlighted");
+});</pre>
+        <div class="demo-area"
+             onmouseover="this.style.backgroundColor='yellow'; document.getElementById('overOutput').innerHTML='Food Highlighted!'">
+            Move mouse here
+        </div>
+        <p id="overOutput" class="output"></p>
+    </div>
+
+    <div id="outBox" class="detail-box">
+        <h3>Mouse Out Event</h3>
+        <b>Description:</b>
+        <p>Occurs when the mouse pointer moves out of an element.</p>
+        <b>Use:</b>
+        <p>Used to remove highlighting from food cards.</p>
+        <b>Example:</b>
+        <pre>element.addEventListener("mouseout", function() {
+    console.log("Highlight Removed");
+});</pre>
+        <div class="demo-area"
+             onmouseout="this.style.backgroundColor='lightblue'; document.getElementById('outOutput').innerHTML='Highlight Removed!'"
+             onmouseover="this.style.backgroundColor='yellow'">
+            Move mouse in and out
+        </div>
+        <p id="outOutput" class="output"></p>
+    </div>
+
+    <div id="keyBox" class="detail-box">
+        <h3>Key Down Event</h3>
+        <b>Description:</b>
+        <p>Occurs when a keyboard key is pressed.</p>
+        <b>Use:</b>
+        <p>Used to detect a customer's keyboard input.</p>
+        <b>Example:</b>
+        <pre>input.addEventListener("keydown", function() {
+    console.log("Key Pressed");
+});</pre>
+        <input type="text" placeholder="Enter your name"
+               onkeydown="document.getElementById('keyOutput').innerHTML='Key Pressed!'">
+        <p id="keyOutput" class="output"></p>
+    </div>
+
+    <div id="changeBox" class="detail-box">
+        <h3>Change Event</h3>
+        <b>Description:</b>
+        <p>Occurs when the value of an input or select element changes.</p>
+        <b>Use:</b>
+        <p>Used to select food items or categories.</p>
+        <b>Example:</b>
+        <pre>select.addEventListener("change", function() {
+    console.log("Food Selected");
+});</pre>
+        <select onchange="document.getElementById('changeOutput').innerHTML='Selected: '+this.value">
+            <option value="">Select Food</option>
+            <option value="Biryani">Biryani</option>
+            <option value="Dosa">Dosa</option>
+            <option value="Sandwich">Sandwich</option>
+        </select>
+        <p id="changeOutput" class="output"></p>
+    </div>
+</section>
+
+
+<!-- EVENT TRIGGERS -->
+
+<section id="triggers">
+    <h2>Event Triggers</h2>
+
+    <button onclick="showDetails('buttonTrigger')">Button Trigger</button>
+    <button onclick="showDetails('mouseTrigger')">Mouse Trigger</button>
+    <button onclick="showDetails('keyboardTrigger')">Keyboard Trigger</button>
+    <button onclick="showDetails('inputTrigger')">Input Trigger</button>
+
+    <div id="buttonTrigger" class="detail-box">
+        <h3>Button Trigger</h3>
+        <b>Description:</b>
+        <p>A button click triggers a particular function.</p>
+        <b>Use:</b>
+        <p>Used to add food to the shopping cart.</p>
+        <b>Example:</b>
+        <pre>function addFood() {
+    return "Food Added";
+}</pre>
+        <button onclick="runDemo('buttonTriggerOutput', 'Food Added to Cart!')">Run Output</button>
+        <p id="buttonTriggerOutput" class="output"></p>
+    </div>
+
+    <div id="mouseTrigger" class="detail-box">
+        <h3>Mouse Trigger</h3>
+        <b>Description:</b>
+        <p>A mouse action triggers a particular function.</p>
+        <b>Use:</b>
+        <p>Used to highlight a food card.</p>
+        <b>Example:</b>
+        <pre>function highlight() {
+    return "Food Card Highlighted";
+}</pre>
+        <button onmouseover="runDemo('mouseTriggerOutput', 'Food Card Highlighted!')">
+            Move Mouse Here
+        </button>
+        <p id="mouseTriggerOutput" class="output"></p>
+    </div>
+
+    <div id="keyboardTrigger" class="detail-box">
+        <h3>Keyboard Trigger</h3>
+        <b>Description:</b>
+        <p>A keyboard action triggers a function.</p>
+        <b>Use:</b>
+        <p>Used to detect the customer's keyboard input.</p>
+        <b>Example:</b>
+        <pre>function searchFood() {
+    return "Searching Food";
+}</pre>
+        <input placeholder="Press any key"
+               onkeydown="document.getElementById('keyboardTriggerOutput').innerHTML='Searching Food!'">
+        <p id="keyboardTriggerOutput" class="output"></p>
+    </div>
+
+    <div id="inputTrigger" class="detail-box">
+        <h3>Input Trigger</h3>
+        <b>Description:</b>
+        <p>An input event occurs when the user enters or changes text.</p>
+        <b>Use:</b>
+        <p>Used to enter a customer's name or search for food.</p>
+        <b>Example:</b>
+        <pre>input.addEventListener("input", function() {
+    console.log("Typing...");
+});</pre>
+        <input placeholder="Type your name"
+               oninput="document.getElementById('inputTriggerOutput').innerHTML='You typed: '+this.value">
+        <p id="inputTriggerOutput" class="output"></p>
+    </div>
+</section>
+
+
+<!-- POPUPS -->
+
+<section id="popups">
+    <h2>JavaScript Popups</h2>
+
+    <button onclick="showDetails('alertBox')">Alert Box</button>
+    <button onclick="showDetails('confirmBox')">Confirm Box</button>
+    <button onclick="showDetails('promptBox')">Prompt Box</button>
+
+    <div id="alertBox" class="detail-box">
+        <h3>Alert Box</h3>
+        <b>Description:</b>
+        <p>An alert box displays a message to the user.</p>
+        <b>Use:</b>
+        <p>Used to display a food order notification.</p>
+        <b>Example:</b>
+        <pre>alert("Food Added Successfully");</pre>
+        <button onclick="alert('Food Added Successfully!')">Run Output</button>
+    </div>
+
+    <div id="confirmBox" class="detail-box">
+        <h3>Confirm Box</h3>
+        <b>Description:</b>
+        <p>A confirm box asks the user to select OK or Cancel.</p>
+        <b>Use:</b>
+        <p>Used to confirm before placing an order.</p>
+        <b>Example:</b>
+        <pre>confirm("Do you want to place the order?");</pre>
+        <button onclick="runConfirm()">Run Output</button>
+        <p id="confirmOutput" class="output"></p>
+    </div>
+
+    <div id="promptBox" class="detail-box">
+        <h3>Prompt Box</h3>
+        <b>Description:</b>
+        <p>A prompt box asks the user to enter some information.</p>
+        <b>Use:</b>
+        <p>Used to get the customer's name before placing an order.</p>
+        <b>Example:</b>
+        <pre>prompt("Enter your name");</pre>
+        <button onclick="runPrompt()">Run Output</button>
+        <p id="promptOutput" class="output"></p>
+    </div>
+</section>
 
         <section id="food">
             <h2>Food Menu</h2>
@@ -278,11 +497,32 @@ let greet = function() {
     </div>
     </section>
 
-        <section id="cart">
-            <h2>Shopping Cart</h2>
-            <p>Your selected food items will appear here.</p>
-        </section>
 
+<!-- Shopping Cart Section -->
+
+<section id="cart">
+
+    <h2>Shopping Cart</h2>
+
+    <div id="cartItems">
+        Your cart is empty.
+    </div>
+
+    <div class="bill-box">
+
+        <p id="total">Total: ₹0.00</p>
+
+        <p id="gst">GST (5%): ₹0.00</p>
+
+        <p id="discount">Discount (10%): ₹0.00</p>
+
+        <h3 id="finalBill">Final Bill: ₹0.00</h3>
+
+        <button onclick="placeOrder()">Place Order</button>
+
+    </div>
+
+</section>
     </main>
 
     <!-- JavaScript File -->

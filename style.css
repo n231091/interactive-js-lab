@@ -285,3 +285,127 @@ section p {
     background-color: #d6eee5;
     transform: translateY(-4px);
 }
+/* Shopping Cart */
+
+#cart {
+    background-color: #e8b4dc;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+#cart h2 {
+    color: #192f56;
+    border-bottom: 2px solid white;
+    padding-bottom: 10px;
+}
+
+.cart-item {
+    padding: 12px;
+    border-bottom: 1px solid white;
+}
+
+.cart-item button {
+    margin: 5px;
+     background-color: darkblue;
+}
+
+.bill-box {
+    background-color: #f5f5f5;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.bill-box p {
+    color: #555;
+}
+
+.bill-box h3 {
+    color: #0875bd;
+    font-size: 22px;
+}
+/* Section Design */
+
+#variables,
+#functions,
+#events,
+#triggers,
+#popups {
+    background-color: #eaf4ff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+}
+
+/* Topic Buttons */
+
+#variables > button,
+#functions > button,
+#events > button,
+#triggers > button,
+#popups > button {
+    background-color: darkblue;
+    color: white;
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#variables > button:hover,
+#functions > button:hover,
+#events > button:hover,
+#triggers > button:hover,
+#popups > button:hover {
+    background-color: royalblue;
+}
+
+/* Description Boxes */
+
+.detail-box {
+    display: none;
+    background-color: white;
+    padding: 20px;
+    margin-top: 15px;
+    border: 2px solid skyblue;
+    border-radius: 10px;
+}
+
+.detail-box h3 {
+    color: darkblue;
+}
+
+.detail-box b {
+    color: darkgreen;
+}
+
+.detail-box pre {
+    background-color: #eeeeee;
+    padding: 12px;
+    border-radius: 5px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+}
+
+.detail-box button {
+    background-color: #009688;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.output {
+    color: blue;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.demo-area {
+    background-color: lightblue;
+    padding: 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
