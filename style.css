@@ -94,7 +94,7 @@ section {
 /* Welcome Section */
 .welcome {
     background-color: #fff0e6;
-    background-image:url("food.jpeg");
+    background-image:url("images/food.jpeg");
     height:320px;
     width:100%;
     text-align: left;
