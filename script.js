@@ -30,7 +30,7 @@ links.forEach(function(link) {
     });
 
 });
-function showVariable() {
+/*function showVariable() {
     let variable = document.getElementById("variableDetails");
     let scope = document.getElementById("scopeDetails");
 
@@ -139,7 +139,7 @@ function runIIFE() {
 
     document.getElementById("out5").innerHTML = result;
 
-}
+}*/
 // Shopping Cart Array
 
 let cart = [];
@@ -314,7 +314,7 @@ function placeOrder() {
 }
 // Show and Hide Description Boxes
 
-function showDetails(id) {
+/*function showDetails(id) {
 
     let selectedBox = document.getElementById(id);
 
@@ -362,7 +362,7 @@ function runConfirm() {
 
 // Prompt Popup
 
-function runPrompt() {
+/*function runPrompt() {
 
     let name = prompt("Enter your name:");
 
@@ -378,4 +378,156 @@ function runPrompt() {
         document.getElementById("promptOutput").innerHTML =
             "Welcome to Campus Canteen, " + name + "!";
     }
+}*/
+var app=document.getElementById("typing-text");
+var typewriter=new Typewriter(app,{
+    loop:true,
+    delay:100
+});
+typewriter.typeString("welcome to RGUKT CAMPUS CANTEEN !")
+.pauseFor(1000)
+.deleteAll()
+.typeString("order yoour favourite food!")
+.pauseFor(1000)
+.deleteAll()
+.start();
+/*function addparticles(id){
+    particleJS(id,{
+        particles:{
+            number:{
+                value:35
+            },
+            color:{
+                value:"navyblue"
+            },
+            shape:{
+                type:"circle"
+            },
+            opacity:{
+                value:0.5
+            },
+            size:{
+                value:4
+            },
+            move:{
+                enable:true,
+                speed:2
+            }
+        }
+    });
 }
+addparticles("particles-food");
+addparticles("particles-cart");
+window.onload=function(){
+    particlesJS("particles-food",{
+        particles:{
+             number:{
+                value:35
+            },
+            color:{
+                value:"navyblue"
+            },
+            shape:{
+                type:"circle"
+            },
+            opacity:{
+                value:0.5
+            },
+            size:{
+                value:4
+            },
+            move:{
+                enable:true,
+                speed:2
+            }
+        }
+    });
+};*/
+particlesJS("particles-js", {
+
+    "particles": {
+        "number": {
+            "value": 80,
+            "density": {
+                "enable": true,
+                "value_area": 800
+            }
+        },
+
+        "color": {
+            "value": "#00FFFF"
+        },
+
+        "shape": {
+            "type": "circle"
+        },
+
+        "opacity": {
+            "value": 0.5
+        },
+
+        "size": {
+            "value": 5
+        },
+
+        "line_linked": {
+            "enable": true,
+            "distance": 150,
+            "color":"#FF69B4",
+            "opacity": 0.4,
+            "width": 1
+        },
+
+        "move": {
+            "enable": true,
+            "speed": 3,
+            "direction": "none",
+            "random": false,
+            "straight": false,
+            "out_mode": "out"
+        }
+    },
+
+    "interactivity": {
+        "detect_on": "canvas",
+
+        "events": {
+            "onhover": {
+                "enable": true,
+                "mode": "grab"
+            },
+
+            "onclick": {
+                "enable": true,
+                "mode": "push"
+            }
+        },
+
+        "modes": {
+            "grab": {
+                "distance": 140
+            },
+
+            "push": {
+                "particles_nb": 4
+            }
+        }
+    },
+
+    "retina_detect": true
+
+});
+
+// VANILLA TILT.JS
+
+VanillaTilt.init(
+    document.querySelectorAll(".food-card"),
+    {
+        max: 15,
+        speed: 400,
+        glare: true,
+        "max-glare": 0.3,
+        scale: 1.05
+    }
+);
+
